@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkam Jawfar — Software Engineer & Content Creator</title>
+  <meta name="description" content="Portfolio of Arkam Jawfar — Computer Science undergraduate, full-stack developer and video editor / content creator based in Sri Lanka." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23171717'/><text x='50' y='68' font-size='56' font-family='Arial Black' text-anchor='middle' fill='%23FFF21A'>A</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <span class="loader-logo">ARK<span>.</span></span>
+      <div class="loader-bar"><i id="loaderFill"></i></div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- 3D background -->
+  <canvas id="webgl"></canvas>
+  <div class="noise"></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#home" class="logo"><span class="logo-bars"><i></i><i></i><i></i><i></i></span>Arkam<span class="accent">.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="nav-cta">Let's Talk</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow reveal-up"><span class="pulse"></span> Available for internships · Sri Lanka</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="word">Arkam</span></span>
+          <span class="line"><span class="word outline">Jawfar</span></span>
+        </h1>
+        <p class="hero-role reveal-up">I'm a <span class="typed" id="typed"></span><span class="caret">|</span></p>
+        <p class="hero-sub reveal-up">Building full-stack web apps by day and editing scroll-stopping videos by night. I bring code and creativity into the same room.</p>
+        <div class="hero-actions reveal-up">
+          <a href="#projects" class="btn btn-lemon magnetic">See My Work <span class="arrow">→</span></a>
+          <a href="#contact" class="btn btn-ghost magnetic">Get In Touch</a>
+        </div>
+        <div class="hero-socials reveal-up">
+          <a href="https://www.instagram.com/its._.lowkeyark" target="_blank" rel="noopener" aria-label="Instagram" class="magnetic"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+          <a href="https://www.tiktok.com/@_.btw.its.ark._" target="_blank" rel="noopener" aria-label="TikTok" class="magnetic"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a>
+          <a href="https://www.facebook.com/share/1JP7zx3saV/" target="_blank" rel="noopener" aria-label="Facebook" class="magnetic"><svg viewBox="0 0 24 24"><path d="M13.5 21.9v-8h2.7l.4-3.1h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6v3.1h2.7v8h3.2z"/></svg></a>
+          <a href="https://wa.me/94768314014" target="_blank" rel="noopener" aria-label="WhatsApp" class="magnetic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4z"/></svg></a>
+          <a href="https://github.com/arkxm7582-cyber" target="_blank" rel="noopener" aria-label="GitHub" class="magnetic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+          <a href="https://linkedin.com/in/arkam-jawfar" target="_blank" rel="noopener" aria-label="LinkedIn" class="magnetic"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5z"/></svg></a>
+        </div>
+      </div>
+      <div class="scroll-hint"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>Full-Stack Dev</span><b>✦</b><span>Video Editor</span><b>✦</b><span>Content Creator</span><b>✦</b><span>CapCut Pro</span><b>✦</b><span>React · Three.js</span><b>✦</b><span>Firebase · Supabase · Vercel</span><b>✦</b><span>UI/UX in Figma</span><b>✦</b>
+        <span>Full-Stack Dev</span><b>✦</b><span>Video Editor</span><b>✦</b><span>Content Creator</span><b>✦</b><span>CapCut Pro</span><b>✦</b><span>React · Three.js</span><b>✦</b><span>Firebase · Supabase · Vercel</span><b>✦</b><span>UI/UX in Figma</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="about-grid">
+        <div class="about-photo reveal-left">
+          <div class="photo-card tilt" data-tilt-max="12">
+            <div class="photo-glow"></div>
+            <img src="assets/arkam.jpg" alt="Portrait of Arkam Jawfar" />
+            <div class="photo-tag tag-1">💻 Dev</div>
+            <div class="photo-tag tag-2">🎬 Editor</div>
+            <div class="photo-tag tag-3">✨ Creator</div>
+          </div>
+          <div class="ring ring-a"></div>
+          <div class="ring ring-b"></div>
+        </div>
+        <div class="about-text">
+          <p class="section-tag reveal-up">01 — About Me</p>
+          <h2 class="section-title reveal-up">Code meets <span class="hl-lemon">creativity</span>, <span class="hl-lav">daily.</span></h2>
+          <p class="reveal-up">Hey, I'm <strong>Arkam</strong> 👋 — a Computer Science top-up undergraduate at <strong>SLIIT</strong>, from Kurunegala, who recently completed a <strong>Higher Diploma in Information Technology</strong> at SCU (formerly SLIIT City Uni).</p>
+          <p class="reveal-up">I build end-to-end web apps with modern stacks like <strong>Firebase, Supabase and Vercel</strong>, and I also work as a <strong>Video Editor &amp; Content Creator at MJ Properties</strong>, crafting short-form content in CapCut that actually gets watched.</p>
+          <p class="reveal-up">I learn fast, think analytically and love shipping things that look as good as they work.</p>
+          <div class="stats">
+            <div class="stat reveal-up"><span class="num" data-count="7">0</span><span class="plus">+</span><p>Projects built</p></div>
+            <div class="stat reveal-up"><span class="num" data-count="20">0</span><span class="plus">+</span><p>Technologies</p></div>
+            <div class="stat reveal-up"><span class="num" data-count="3">0</span><p>Languages spoken</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience" id="experience">
+      <p class="section-tag reveal-up">02 — Experience</p>
+      <h2 class="section-title reveal-up">Where I'm <span class="hl-lemon">creating</span> right now</h2>
+      <div class="exp-card tilt reveal-up" data-tilt-max="5">
+        <div class="exp-left">
+          <div class="exp-badge"><span class="live"></span> Current</div>
+          <h3>Video Editor &amp; Content Creator</h3>
+          <p class="exp-company">MJ Properties</p>
+          <ul>
+            <li>Edit and produce short-form video content for property listings and brand social media.</li>
+            <li>Plan, shoot and script content ideas that showcase properties in an engaging, scroll-stopping way.</li>
+            <li>Use <strong>CapCut</strong> for cuts, transitions, motion text, colour grading, captions and beat-synced edits.</li>
+            <li>Optimise videos for Instagram Reels, TikTok and Facebook to grow reach and engagement.</li>
+          </ul>
+          <div class="chips">
+            <span>CapCut</span><span>Video Editing</span><span>Content Strategy</span><span>Reels &amp; TikTok</span><span>Storytelling</span>
+          </div>
+        </div>
+        <div class="exp-right">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="reel-bg"></div>
+              <div class="play">▶</div>
+              <div class="reel-ui">
+                <div class="reel-meta"><b>@mjproperties</b><span>Dream home tour 🏡✨</span></div>
+                <div class="reel-actions"><i>♥</i><i>💬</i><i>↗</i></div>
+              </div>
+              <div class="timeline"><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section skills" id="skills">
+      <p class="section-tag reveal-up">03 — Skills</p>
+      <h2 class="section-title reveal-up">My <span class="hl-lav">toolkit</span></h2>
+      <div class="bento">
+        <div class="bento-card big tilt reveal-up" data-tilt-max="6">
+          <div class="bento-icon">⌨️</div>
+          <h3>Programming</h3>
+          <div class="chips"><span>Java</span><span>JavaScript</span><span>PHP</span><span>C++</span><span>C</span><span>SQL</span></div>
+        </div>
+        <div class="bento-card tilt reveal-up lemon" data-tilt-max="8">
+          <div class="bento-icon">☁️</div>
+          <h3>Cloud &amp; BaaS</h3>
+          <div class="chips"><span>Firebase</span><span>Supabase</span><span>Vercel</span><span>AWS</span></div>
+        </div>
+        <div class="bento-card tilt reveal-up" data-tilt-max="8">
+          <div class="bento-icon">🌐</div>
+          <h3>Web</h3>
+          <div class="chips"><span>React</span><span>Three.js</span><span>Vite</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span><span>REST APIs</span><span>AJAX</span><span>JSON</span></div>
+        </div>
+        <div class="bento-card tilt reveal-up lav" data-tilt-max="8">
+          <div class="bento-icon">🎬</div>
+          <h3>Creative</h3>
+          <div class="chips"><span>CapCut</span><span>Video Editing</span><span>Content Creation</span><span>Figma</span><span>UI/UX</span></div>
+        </div>
+        <div class="bento-card tilt reveal-up" data-tilt-max="8">
+          <div class="bento-icon">🗄️</div>
+          <h3>Databases</h3>
+          <div class="chips"><span>MySQL</span><span>MongoDB</span><span>Firestore</span><span>PostgreSQL</span><span>DB Design</span></div>
+        </div>
+        <div class="bento-card tilt reveal-up" data-tilt-max="8">
+          <div class="bento-icon">🛠️</div>
+          <h3>Tools &amp; Ways</h3>
+          <div class="chips"><span>Git</span><span>GitHub</span><span>Vitest</span><span>Node.js</span><span>VS Code</span><span>NetBeans</span><span>XAMPP</span><span>Agile</span><span>Scrum</span><span>OOP</span></div>
+        </div>
+        <div class="bento-card wide tilt reveal-up" data-tilt-max="5">
+          <div class="bento-icon">🤝</div>
+          <h3>Beyond Code</h3>
+          <div class="chips"><span>Team Collaboration</span><span>Project Management</span><span>Analytical Thinking</span><span>Documentation</span><span>IoT Integration</span><span>ML Basics</span><span>English · Sinhala · Tamil</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects">
+      <p class="section-tag reveal-up">04 — Projects</p>
+      <h2 class="section-title reveal-up">Things I've <span class="hl-lemon">built</span></h2>
+      <div class="project-grid">
+        <article class="project tilt reveal-up wide featured" data-tilt-max="6">
+          <div class="project-visual v-dino"><span>01</span><b class="feat-badge">★ Featured</b>
+            <div class="lanes"><i></i><i></i><i></i></div>
+            <div class="shape s-dino"></div>
+          </div>
+          <div class="project-body">
+            <h3>Dino Temple Run</h3>
+            <p class="project-type">3D Endless Runner · React + Three.js</p>
+            <p>Pick a T-Rex or Triceratops and dash down a 3-lane track across Jungle, Desert and Volcano levels. Every 300 m a fish gate pulls a live puzzle from the <strong>Fish API</strong> that you solve to keep running. It has player accounts with hashed PINs, a hall of fame, per-player stats, touch swipe controls and automated tests.</p>
+            <div class="chips"><span>React</span><span>Three.js</span><span>Vite</span><span>Vitest</span><span>REST API</span><span>Node.js</span><span>Web Storage</span></div>
+            <a class="code-link" href="https://github.com/arkxm7582-cyber/dino-temple-run" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>View code</a>
+          </div>
+        </article>
+        <article class="project tilt reveal-up" data-tilt-max="10">
+          <div class="project-visual v2"><span>02</span><div class="shape s-ring"></div></div>
+          <div class="project-body">
+            <h3>FastTrack POS</h3>
+            <p class="project-type">Java Desktop · POS &amp; Parcel Tracking</p>
+            <p>Team-built Swing app with role-based logins for admins, agents and customers. It manages warehouses, vehicles and shipments, generates PDF receipts and sends email notifications, all on a relational MySQL schema.</p>
+            <div class="chips"><span>Java</span><span>Swing</span><span>MySQL</span><span>iText PDF</span><span>Jakarta Mail</span><span>OOP</span></div>
+            <a class="code-link" href="https://github.com/arkxm7582-cyber/FastTrackPOS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>View code</a>
+          </div>
+        </article>
+        <article class="project tilt reveal-up" data-tilt-max="10">
+          <div class="project-visual v-pet"><span>03</span><div class="shape s-paw"><i></i><i></i><i></i><i></i></div></div>
+          <div class="project-body">
+            <h3>AdoptPet</h3>
+            <p class="project-type">PHP Pet Adoption Platform</p>
+            <p>An adoption site where users register, log in and post pets with photo uploads, then manage their own listings from a "My Posts" dashboard. Data is stored in MySQL with server-side form handling.</p>
+            <div class="chips"><span>PHP</span><span>MySQL</span><span>HTML5</span><span>CSS3</span><span>Sessions</span></div>
+            <a class="code-link" href="https://github.com/arkxm7582-cyber/AdoptPet" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>View code</a>
+          </div>
+        </article>
+        <article class="project tilt reveal-up" data-tilt-max="10">
+          <div class="project-visual v1"><span>04</span><div class="shape s-cube"></div></div>
+          <div class="project-body">
+            <h3>Aura Loom</h3>
+            <p class="project-type">Fashion &amp; Lifestyle E-commerce</p>
+            <p>A sustainability-focused fashion store with 8 product categories (denims, hoodies, watches, sunglasses and more), plus a shopping cart, a wishlist and a responsive layout.</p>
+            <div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+            <a class="code-link" href="https://github.com/arkxm7582-cyber/ClothingStore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>View code</a>
+          </div>
+        </article>
+        <article class="project tilt reveal-up" data-tilt-max="10">
+          <div class="project-visual v3"><span>05</span><div class="shape s-pyr"></div></div>
+          <div class="project-body">
+            <h3>Electro</h3>
+            <p class="project-type">Mobile Retail Store Web App</p>
+            <p>An interactive storefront where AJAX handles product interactions without page reloads, backed by a flexible MongoDB catalog.</p>
+            <div class="chips"><span>Bootstrap</span><span>jQuery</span><span>AJAX</span><span>MongoDB</span></div>
+          </div>
+        </article>
+        <article class="project tilt reveal-up" data-tilt-max="10">
+          <div class="project-visual v4"><span>06</span><div class="shape s-runner"></div></div>
+          <div class="project-body">
+            <h3>Red Hat Runner</h3>
+            <p class="project-type">Engine-less 2D Browser Game</p>
+            <p>A 2D runner written in plain JavaScript, with custom collision detection, sprite mapping, state transitions and direct DOM control.</p>
+            <div class="chips"><span>Vanilla JS</span><span>HTML5</span><span>CSS3</span><span>Game Logic</span></div>
+          </div>
+        </article>
+        <article class="project tilt reveal-up wide" data-tilt-max="6">
+          <div class="project-visual v5"><span>07</span><div class="shape s-figma"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="project-body">
+            <h3>High-Fidelity UI/UX Prototyping</h3>
+            <p class="project-type">Figma Design Work</p>
+            <p>User-centred wireframes and fully interactive prototypes with custom micro-interactions and consistent style systems.</p>
+            <div class="chips"><span>Figma</span><span>Prototyping</span><span>Design Systems</span><span>Micro-interactions</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="more-repos reveal-up"><a href="https://github.com/arkxm7582-cyber" target="_blank" rel="noopener" class="btn btn-ghost magnetic">More on GitHub <span class="arrow">↗</span></a></div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section education" id="education">
+      <p class="section-tag reveal-up">05 — Education</p>
+      <h2 class="section-title reveal-up">The <span class="hl-lav">learning</span> journey</h2>
+      <div class="timeline-wrap">
+        <div class="tl-line"><i id="tlFill"></i></div>
+        <div class="tl-item reveal-up">
+          <div class="tl-dot now"></div>
+          <div class="tl-card tilt" data-tilt-max="6">
+            <span class="tl-date">2026 — Present</span>
+            <h3>BSc (Hons) Computer Science — Top-Up</h3>
+            <p class="tl-org">SLIIT — Sri Lanka Institute of Information Technology · Currently pursuing</p>
+            <p>Going deeper into computer science while building with modern cloud and backend-as-a-service platforms like Firebase, Supabase and Vercel.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal-up">
+          <div class="tl-dot done"></div>
+          <div class="tl-card tilt" data-tilt-max="6">
+            <span class="tl-date">2024 — 2026 · Awarded Aug 2026</span>
+            <h3>Higher Diploma in Information Technology</h3>
+            <p class="tl-org">SCU (formerly SLIIT City Uni), Colombo</p>
+            <p>Completed: OOP (Java), Web Application Development, Database Management Systems, Data Structures &amp; Algorithms, Software Engineering, Computer Networks, Computer Security, HCI and more.</p>
+            <div class="chips"><span>✔ Completed</span><span>67 Credits</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="contact-box reveal-up">
+        <p class="section-tag">06 — Contact</p>
+        <h2 class="contact-title">Let's build something <span class="hl-lemon">loud.</span></h2>
+        <p class="contact-sub">Internships, collaborations, video edits or just a hello. My inbox is open.</p>
+        <a href="mailto:arkam7582@gmail.com" class="btn btn-lemon big magnetic">arkam7582@gmail.com <span class="arrow">↗</span></a>
+        <div class="social-grid">
+          <a href="https://wa.me/94768314014" target="_blank" rel="noopener" class="social s-wa magnetic"><span>WhatsApp</span><small>+94 76 831 4014</small></a>
+          <a href="https://www.instagram.com/its._.lowkeyark" target="_blank" rel="noopener" class="social s-ig magnetic"><span>Instagram</span><small>@its._.lowkeyark</small></a>
+          <a href="https://www.tiktok.com/@_.btw.its.ark._" target="_blank" rel="noopener" class="social s-tt magnetic"><span>TikTok</span><small>@_.btw.its.ark._</small></a>
+          <a href="https://www.facebook.com/share/1JP7zx3saV/" target="_blank" rel="noopener" class="social s-fb magnetic"><span>Facebook</span><small>Arkam Jawfar</small></a>
+          <a href="https://github.com/arkxm7582-cyber" target="_blank" rel="noopener" class="social s-gh magnetic"><span>GitHub</span><small>arkxm7582-cyber</small></a>
+          <a href="https://linkedin.com/in/arkam-jawfar" target="_blank" rel="noopener" class="social s-li magnetic"><span>LinkedIn</span><small>arkam-jawfar</small></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Arkam Jawfar · Kurunegala, Sri Lanka</p>
+    <p>Designed &amp; coded with <span class="hl-lemon">⚡</span> and lots of ☕</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
